@@ -27,3 +27,10 @@ jobs:
           test -f traces/2026-09-16-spinal-analysis.md
           test -f traces/spinal_2026-09-16_225609.json
           test -f traces/spinal_2026-09-16_225647.json
+
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Docker build smoke test
+        run: docker build .

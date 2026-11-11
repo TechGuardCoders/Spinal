@@ -89,3 +89,18 @@ Omitting `--nodes` keeps the classic single-node sampling behavior.
 ```bash
 python tests/test_logic.py   # workload mixer, gauge parser (offline)
 ```
+
+## Docker
+
+Multi-stage, multi-arch image (amd64 + arm64), runs as non-root.
+
+```bash
+# Build for your local arch
+docker build -t spinal .
+
+# Build for both arches with buildx
+docker buildx build --platform linux/amd64,linux/arm64 -t spinal .
+
+# Run
+docker run --rm -e VLLM_BASE_URL=http://host.docker.internal:8000 spinal
+```
